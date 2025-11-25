@@ -1,8 +1,9 @@
 // assignmentManager.js
 
+//defines a class called observer
 class Observer {
   constructor(prefix = "Observer →") {
-    this.prefix = prefix;
+    this.prefix = prefix; //sotres the prefix that we will use later when logging messages
   }
 
   // studentName: string, assignmentName: string, status: string
@@ -10,12 +11,16 @@ class Observer {
     // Map statuses to human-readable messages similar to example output.
     const lower = (s) => (s || "").toLowerCase();
 
+    // if no assignment name is provided, just print generic message 
     if (!assignmentName) {
       console.log(`${this.prefix} ${studentName}: ${status}.`);
       return;
     }
 
+    //make everything lowercase so its easier
     const st = lower(status);
+
+    //for each status print the approopriate formatted message
     if (st === "released") {
       console.log(`${this.prefix} ${studentName}, ${assignmentName} has been released.`);
     } else if (st === "working") {
@@ -35,12 +40,12 @@ class Observer {
   }
 }
 
-// Assignment class
+// Assignment class, this represets a single assignment for a student
 class Assignment {
   constructor(assignmentName, status = "released") {
     this.assignmentName = assignmentName;
     this.status = status;
-    this.#grade = null; // using private field
+    this.#grade = null; // using private field cant be used outside this class
   }
 
   // Private grade storage (ES private field)
@@ -50,6 +55,8 @@ class Assignment {
   setGrade(value) {
     // clamp or coerce
     const g = Number(value);
+    
+    //this ensures the grade stays between 0 and 100 using private grade
     if (Number.isNaN(g) || g < 0) {
       this.#grade = 0;
     } else if (g > 100) {
@@ -72,6 +79,7 @@ class Assignment {
   }
 }
 
+//this is the student class, which represents a student
 class Student {
   constructor(fullName, email, observer) {
     this.fullName = fullName || "";
@@ -85,6 +93,7 @@ class Student {
     this._workState = new Map();
   }
 
+  //the following are setters for the class
   setFullName(name) {
     this.fullName = name;
   }
